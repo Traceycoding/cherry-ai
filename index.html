@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cherry AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fffafa;
+      color: #30252a;
+    }
+
+    header {
+      padding: 18px 22px;
+      border-bottom: 1px solid #f1e5e8;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 32px;
+    }
+
+    header h1 {
+      font-size: 23px;
+      margin: 0;
+    }
+
+    header p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: #999;
+    }
+
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 24px 18px;
+    }
+
+    #messages {
+      min-height: 65vh;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .welcome {
+      text-align: center;
+      margin: auto;
+      padding: 30px 10px;
+    }
+
+    .welcome .cherry {
+      font-size: 55px;
+    }
+
+    .welcome h2 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 13px 16px;
+      border-radius: 17px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #fce5eb;
+    }
+
+    .assistant {
+      align-self: flex-start;
+      background: #f3eeee;
+    }
+
+    form {
+      display: flex;
+      gap: 9px;
+      padding: 12px 0;
+      position: sticky;
+      bottom: 0;
+      background: #fffafa;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #e8d9de;
+      border-radius: 25px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      border: none;
+      background: #e94d70;
+      color: white;
+      padding: 0 21px;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:active {
+      background: #c93458;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #aaa;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🍒</div>
+    <div>
+      <h1>Cherry</h1>
+      <p>Your AI assistant</p>
+    </div>
+  </header>
+
+  <main>
+    <div id="messages">
+      <div class="welcome" id="welcome">
+        <div class="cherry">🍒</div>
+        <h2>Hey! I'm Cherry.</h2>
+        <p>What would you like to explore today?</p>
+      </div>
+    </div>
+
+    <form id="chatForm">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Message Cherry..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Send</button>
+    </form>
+
+    <footer>
+      Cherry AI · Early preview
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("userInput");
+    const messages = document.getElementById("messages");
+    const welcome = document.getElementById("welcome");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const text = input.value.trim();
+
+      if (!text) return;
+
+      welcome.style.display = "none";
+
+      const userMessage = document.createElement("div");
+      userMessage.className = "message user";
+      userMessage.textContent = text;
+      messages.appendChild(userMessage);
+
+      const reply = document.createElement("div");
+      reply.className = "message assistant";
+      reply.textContent =
+        "I'm still being built! My intelligent AI connection is coming soon. 🍒";
+
+      messages.appendChild(reply);
+
+      input.value = "";
+    });
+  </script>
+
+</body>
+</html>
